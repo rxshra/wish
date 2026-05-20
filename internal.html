@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Sanju 🎂</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue1: #1a1aff;
+    --blue2: #0a0a2e;
+    --glass: rgba(255,255,255,0.12);
+    --glass-border: rgba(255,255,255,0.25);
+    --white: #ffffff;
+    --accent: #a78bfa;
+    --accent2: #f472b6;
+    --gold: #fbbf24;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    min-height: 100vh;
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* Stars background */
+  body::before {
+    content:'';
+    position:fixed; inset:0;
+    background-image:
+      radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,0.8) 0%, transparent 100%),
+      radial-gradient(1px 1px at 30% 60%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 50% 10%, rgba(255,255,255,0.9) 0%, transparent 100%),
+      radial-gradient(1px 1px at 70% 80%, rgba(255,255,255,0.7) 0%, transparent 100%),
+      radial-gradient(1px 1px at 85% 40%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 20% 90%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 60% 50%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 90% 15%, rgba(255,255,255,0.7) 0%, transparent 100%),
+      radial-gradient(2px 2px at 45% 35%, rgba(167,139,250,0.5) 0%, transparent 100%),
+      radial-gradient(2px 2px at 75% 65%, rgba(244,114,182,0.4) 0%, transparent 100%);
+    pointer-events:none; z-index:0;
+    animation: twinkle 4s ease-in-out infinite alternate;
+  }
+
+  @keyframes twinkle {
+    0% { opacity:0.6; }
+    100% { opacity:1; }
+  }
+
+  /* ---- PAGES ---- */
+  .page {
+    display:none;
+    position:relative; z-index:1;
+    min-height:100vh;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:2rem 1rem;
+    animation: fadeIn 0.6s ease;
+  }
+  .page.active { display:flex; }
+
+  @keyframes fadeIn {
+    from { opacity:0; transform:translateY(20px); }
+    to { opacity:1; transform:translateY(0); }
+  }
+
+  /* ---- GLASS BOX ---- */
+  .glass {
+    background: var(--glass);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    padding: 2.5rem 2rem;
+    max-width: 520px;
+    width: 100%;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.2);
+    text-align: center;
+  }
+
+  /* ---- TYPOGRAPHY ---- */
+  .title {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(2rem, 6vw, 3rem);
+    background: linear-gradient(135deg, #fff, #a78bfa, #f472b6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+  }
+
+  .subtitle {
+    font-size: clamp(1rem, 3vw, 1.2rem);
+    color: rgba(255,255,255,0.85);
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+  }
+
+  /* ---- BUTTONS ---- */
+  .btn {
+    display: inline-block;
+    padding: 0.75rem 2rem;
+    border-radius: 50px;
+    border: none;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin: 0.4rem;
+    letter-spacing: 0.5px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn::after {
+    content:'';
+    position:absolute; inset:0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
+    opacity:0;
+    transition:opacity 0.3s;
+  }
+
+  .btn:hover::after { opacity:1; }
+  .btn:hover { transform:translateY(-3px); box-shadow:0 8px 25px rgba(0,0,0,0.3); }
+  .btn:active { transform:translateY(0); }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #a78bfa, #7c3aed);
+    color: white;
+  }
+
+  .btn-secondary {
+    background: linear-gradient(135deg, #f472b6, #ec4899);
+    color: white;
+  }
+
+  .btn-outline {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    color: white;
+    backdrop-filter: blur(10px);
+  }
+
+  .btn-gold {
+    background: linear-gradient(135deg, #fbbf24, #f59e0b);
+    color: #1a1a1a;
+  }
+
+  .btn-green {
+    background: linear-gradient(135deg, #34d399, #059669);
+    color: white;
+  }
+
+  /* ---- IMAGE ---- */
+  .hero-img {
+    width: 180px;
+    height: auto;
+    border-radius: 50%;
+    margin-bottom: 1.2rem;
+    animation: floatImg 3s ease-in-out infinite;
+    border: 3px solid rgba(255,255,255,0.3);
+    box-shadow: 0 0 30px rgba(167,139,250,0.4);
+  }
+
+  @keyframes floatImg {
+    0%,100% { transform:translateY(0); }
+    50% { transform:translateY(-12px); }
+  }
+
+  /* ---- CONFETTI ---- */
+  .confetti-container {
+    position:fixed; inset:0; pointer-events:none; z-index:999; overflow:hidden;
+  }
+
+  .confetti-piece {
+    position:absolute;
+    top:-10px;
+    width:10px; height:14px;
+    border-radius:2px;
+    animation: confettiFall linear forwards;
+  }
+
+  @keyframes confettiFall {
+    0% { transform:translateY(0) rotate(0deg); opacity:1; }
+    100% { transform:translateY(110vh) rotate(720deg); opacity:0; }
+  }
+
+  /* ---- PAGE 4 CAKE ---- */
+  .cake-emoji { font-size: 5rem; display:block; margin-bottom:0.5rem; }
+
+  .candle-wrap {
+    position:relative;
+    display:inline-block;
+    margin: 0.5rem auto;
+  }
+
+  .candle {
+    width:16px; height:50px;
+    background:linear-gradient(to bottom, #f9a8d4, #ec4899);
+    border-radius:4px;
+    margin:0 auto;
+    position:relative;
+  }
+
+  .flame {
+    width:16px; height:24px;
+    background:radial-gradient(ellipse at bottom, #fbbf24, #f97316, #ef4444);
+    border-radius:50% 50% 30% 30%;
+    position:absolute;
+    top:-22px; left:0;
+    animation: flicker 0.15s ease-in-out infinite alternate;
+    transform-origin: bottom center;
+    box-shadow: 0 0 10px #f97316, 0 0 20px #fbbf24;
+    transition: all 0.8s ease;
+  }
+
+  @keyframes flicker {
+    0% { transform:scaleX(1) scaleY(1) rotate(-2deg); opacity:1; }
+    100% { transform:scaleX(0.85) scaleY(1.1) rotate(2deg); opacity:0.95; }
+  }
+
+  .flame.out {
+    opacity:0;
+    transform:scaleY(0);
+    height:0;
+  }
+
+  .blow-msg {
+    font-size:1rem;
+    color:rgba(255,255,255,0.7);
+    margin-top:0.5rem;
+    min-height:1.5rem;
+  }
+
+  /* ---- GIFTS GRID ---- */
+  .gifts-grid {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:1rem;
+    max-width:560px;
+    width:100%;
+    margin:1rem auto;
+  }
+
+  @media(max-width:480px) { .gifts-grid { grid-template-columns:1fr; } }
+
+  .gift-card {
+    background: var(--glass);
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+    border:1px solid var(--glass-border);
+    border-radius:20px;
+    padding:1.5rem 1rem;
+    cursor:pointer;
+    transition:all 0.3s ease;
+    text-align:center;
+    box-shadow:0 4px 20px rgba(0,0,0,0.2);
+  }
+
+  .gift-card:hover {
+    transform:translateY(-5px);
+    box-shadow:0 12px 35px rgba(167,139,250,0.3);
+    border-color:rgba(167,139,250,0.5);
+  }
+
+  .gift-icon { font-size:2.5rem; display:block; margin-bottom:0.5rem; }
+  .gift-title { font-weight:800; font-size:1rem; }
+
+  /* ---- MODAL ---- */
+  .modal-overlay {
+    display:none;
+    position:fixed; inset:0; z-index:100;
+    background:rgba(0,0,0,0.7);
+    backdrop-filter:blur(8px);
+    align-items:center;
+    justify-content:center;
+    padding:1rem;
+    animation:fadeIn 0.3s ease;
+  }
+
+  .modal-overlay.open { display:flex; }
+
+  .modal-box {
+    background:linear-gradient(135deg,rgba(30,20,60,0.95),rgba(15,12,41,0.98));
+    border:1px solid var(--glass-border);
+    border-radius:24px;
+    padding:2rem 1.5rem;
+    max-width:480px;
+    width:100%;
+    max-height:85vh;
+    overflow-y:auto;
+    box-shadow:0 20px 60px rgba(0,0,0,0.6);
+    text-align:center;
+    position:relative;
+  }
+
+  .modal-close {
+    position:absolute; top:1rem; right:1rem;
+    background:none; border:none; color:rgba(255,255,255,0.6);
+    font-size:1.5rem; cursor:pointer; line-height:1;
+  }
+  .modal-close:hover { color:white; }
+
+  /* ---- BOUQUET MESSAGES ---- */
+  .bouquet-msg {
+    background:rgba(255,255,255,0.07);
+    border:1px solid rgba(255,255,255,0.15);
+    border-radius:12px;
+    padding:0.7rem 1rem;
+    margin:0.4rem 0;
+    font-size:0.95rem;
+    text-align:left;
+    animation:fadeIn 0.4s ease;
+  }
+
+  /* ---- LETTER ---- */
+  .letter-text {
+    font-size:0.95rem;
+    line-height:1.8;
+    color:rgba(255,255,255,0.88);
+    text-align:left;
+    white-space:pre-line;
+    margin-bottom:1rem;
+  }
+
+  /* ---- PHOTO GRID ---- */
+  .photo-grid {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:0.7rem;
+    margin:1rem 0;
+  }
+
+  .photo-box {
+    aspect-ratio:1;
+    border-radius:12px;
+    overflow:hidden;
+    border:2px solid rgba(255,255,255,0.2);
+  }
+
+  .photo-box img {
+    width:100%; height:100%; object-fit:cover;
+  }
+
+  .photo-placeholder {
+    width:100%; height:100%;
+    background:rgba(255,255,255,0.07);
+    display:flex; align-items:center; justify-content:center;
+    font-size:2rem;
+    color:rgba(255,255,255,0.3);
+  }
+
+  /* ---- HEART KEY CARD ---- */
+  .heart-img-box {
+    width:100%;
+    aspect-ratio:3/4;
+    border-radius:16px;
+    overflow:hidden;
+    border:2px solid rgba(167,139,250,0.4);
+    margin-bottom:0.8rem;
+    background:rgba(255,255,255,0.05);
+    display:flex; align-items:center; justify-content:center;
+  }
+
+  .heart-img-box img {
+    width:100%; height:100%; object-fit:cover;
+  }
+
+  /* ---- VIDEO ---- */
+  .yt-wrap {
+    position:relative;
+    padding-bottom:56.25%;
+    border-radius:16px;
+    overflow:hidden;
+    margin:1rem 0;
+    border:1px solid rgba(255,255,255,0.2);
+  }
+
+  .yt-wrap iframe {
+    position:absolute; inset:0;
+    width:100%; height:100%;
+  }
+
+  /* ---- PAGE 6 SECRET ---- */
+  .secret-text {
+    font-family:'Dancing Script', cursive;
+    font-size:clamp(1rem, 2.5vw, 1.15rem);
+    line-height:2;
+    color:rgba(255,255,255,0.9);
+    text-align:left;
+    white-space:pre-line;
+  }
+
+  /* ---- FLOATING HEARTS ---- */
+  .floating-hearts {
+    position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden;
+  }
+
+  .fheart {
+    position:absolute;
+    font-size:1.5rem;
+    animation:floatHeart linear infinite;
+    opacity:0;
+  }
+
+  @keyframes floatHeart {
+    0% { transform:translateY(100vh) scale(0.5); opacity:0; }
+    10% { opacity:0.7; }
+    90% { opacity:0.4; }
+    100% { transform:translateY(-10vh) scale(1.2); opacity:0; }
+  }
+
+  /* ---- HAPPY BIRTHDAY BANNER ---- */
+  .hbd-banner {
+    font-family:'Pacifico', cursive;
+    font-size:clamp(2rem, 8vw, 4rem);
+    background:linear-gradient(135deg, #fbbf24, #f472b6, #a78bfa, #34d399);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    background-clip:text;
+    animation:rainbowPulse 1.5s ease-in-out infinite alternate;
+    text-align:center;
+  }
+
+  @keyframes rainbowPulse {
+    0% { filter:brightness(1); }
+    100% { filter:brightness(1.3); }
+  }
+
+  /* ---- SENSITIVITY (hidden control) ---- */
+  /* Adjustable blow threshold: lower = more sensitive */
+  /* See JS: BLOW_THRESHOLD variable */
+
+  .sensitivity-info {
+    font-size:0.75rem;
+    color:rgba(255,255,255,0.4);
+    margin-top:0.5rem;
+  }
+
+  /* scrollbar */
+  ::-webkit-scrollbar { width:6px; }
+  ::-webkit-scrollbar-thumb { background:rgba(167,139,250,0.5); border-radius:3px; }
+
+  .moon { position:fixed; top:2rem; right:2rem; font-size:2rem; z-index:2; animation:moonGlow 3s ease-in-out infinite alternate; }
+  @keyframes moonGlow { 0%{filter:drop-shadow(0 0 5px #fbbf24);} 100%{filter:drop-shadow(0 0 20px #fbbf24);} }
+
+  .stars-deco { position:fixed; top:2rem; left:2rem; z-index:2; font-size:1.5rem; animation:twinkleStar 2s ease-in-out infinite alternate; }
+  @keyframes twinkleStar { 0%{opacity:0.4;} 100%{opacity:1;} }
+</style>
+</head>
+<body>
+
+<div class="moon">🌙</div>
+<div class="stars-deco">✨</div>
+
+<!-- Floating hearts -->
+<div class="floating-hearts" id="floatingHearts"></div>
+
+<!-- Confetti container -->
+<div class="confetti-container" id="confettiContainer"></div>
+
+<!-- =================== PAGE 1: LANDING =================== -->
+<div class="page active" id="page1">
+  <div class="glass">
+    <img src="/mnt/user-data/uploads/1779265013333_WhatsApp_Image_2026-05-20_at_12_58_54_PM.jpeg" alt="Sanju" class="hero-img" style="border-radius:20px;width:160px;height:auto;object-fit:cover;">
+    <div class="title">Hello Sanju! 👋</div>
+    <p class="subtitle">Do you want to see your present?</p>
+    <div>
+      <button class="btn btn-primary" onclick="goTo('page3')">YEAH 🎉</button>
+      <button class="btn btn-outline" onclick="goTo('page2')">NO, THANKS</button>
+    </div>
+  </div>
+</div>
+
+<!-- =================== PAGE 2: REJECTION =================== -->
+<div class="page" id="page2">
+  <div class="glass">
+    <div style="font-size:4rem;margin-bottom:0.5rem;">🥺</div>
+    <div class="title">Aww, come on!</div>
+    <p class="subtitle">I promise you'll like it.</p>
+    <button class="btn btn-primary" onclick="goTo('page1')">Try Again 💫</button>
+  </div>
+</div>
+
+<!-- =================== PAGE 3: SURPRISE =================== -->
+<div class="page" id="page3">
+  <div class="glass">
+    <img src="/mnt/user-data/uploads/1779265036290_WhatsApp_Image_2026-05-20_at_12_58_46_PM.jpeg" alt="Sanju" class="hero-img" style="border-radius:20px;width:200px;height:auto;object-fit:cover;">
+    <div class="title">Ready for a surprise? 🎁</div>
+    <p class="subtitle">Something special has been prepared just for you...</p>
+    <button class="btn btn-secondary" onclick="goTo('page4')">✨ Surprise ✨</button>
+  </div>
+</div>
+
+<!-- =================== PAGE 4: CAKE & GIFTS =================== -->
+<div class="page" id="page4">
+  <div class="glass" id="cakeSection">
+    <span class="cake-emoji">🎂</span>
+    <div class="candle-wrap">
+      <div class="flame" id="flame"></div>
+      <div class="candle"></div>
+    </div>
+    <p class="subtitle" style="margin-top:1rem;">Make a wish and blow out the candle!</p>
+    <div class="blow-msg" id="blowMsg"></div>
+    <button class="btn btn-secondary" id="blowBtn" onclick="startBlowDetection()">🎤 Blow to Blow Out</button>
+    <button class="btn btn-outline" id="manualBlowBtn" style="display:none;" onclick="blowOutCandle()">💨 Blow Out (Manual)</button>
+    <p class="sensitivity-info">Mic sensitivity adjustable via BLOW_THRESHOLD in JS</p>
+  </div>
+
+  <div id="hbdSection" style="display:none;text-align:center;width:100%;">
+    <div class="hbd-banner">HAPPY BIRTHDAY!</div>
+    <p style="font-size:1.5rem;margin:0.5rem 0;">🎉 🎂 🎈 🎊 💫</p>
+    <button class="btn btn-gold" onclick="showGifts()" style="margin-top:1rem;">🎁 Gifts</button>
+  </div>
+
+  <div id="giftsSection" style="display:none;width:100%;max-width:560px;margin-top:1.5rem;">
+    <p style="text-align:center;font-size:1.1rem;font-weight:700;margin-bottom:1rem;color:#a78bfa;">✨ Your gifts are here! ✨</p>
+    <div class="gifts-grid">
+      <div class="gift-card" onclick="openModal('photosModal')">
+        <span class="gift-icon">📸</span>
+        <div class="gift-title">Photos (Memories)</div>
+      </div>
+      <div class="gift-card" onclick="openModal('bouquetModal')">
+        <span class="gift-icon">💐</span>
+        <div class="gift-title">A Bouquet for You</div>
+      </div>
+      <div class="gift-card" onclick="openModal('heartModal')">
+        <span class="gift-icon">🗝️</span>
+        <div class="gift-title">Heart Key</div>
+      </div>
+      <div class="gift-card" onclick="openModal('letterModal')">
+        <span class="gift-icon">💌</span>
+        <div class="gift-title">A Letter for You</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =================== PAGE 5: SONG =================== -->
+<div class="page" id="page5">
+  <div class="glass" style="max-width:580px;">
+    <div class="title" style="font-size:1.8rem;">🎵 This song reminds me of you &gt;3</div>
+    <div class="yt-wrap" id="ytWrap">
+      <iframe id="ytFrame" src="" allow="autoplay; encrypted-media" allowfullscreen frameborder="0" title="Birthday Song"></iframe>
+    </div>
+    <p class="subtitle" style="color:#f472b6;font-weight:800;font-size:1.2rem;">the most blessed thing is you! 🌙</p>
+    <div>
+      <button class="btn btn-primary" onclick="goTo('page6')">🤫 Secret Message</button>
+      <button class="btn btn-outline" onclick="goTo('page4')">Return to Gifts</button>
+    </div>
+  </div>
+</div>
+
+<!-- =================== PAGE 6: SECRET =================== -->
+<div class="page" id="page6">
+  <div class="glass" style="max-width:540px;">
+    <div class="title" style="font-size:1.6rem;">🌙 Secret Message</div>
+    <div class="secret-text">Dear Comrade, 🌙
+If you're reading this, it means you found my secret — and honestly, I'm not even surprised. You always find a way into the most hidden corners of my heart.
+
+I've been holding onto this message for a while now, waiting for the right moment. And I think your birthday is the most perfect time to say it.
+
+You are the person I never knew I needed. You came into my life quietly, and somehow changed everything — the way I see mornings, the way I laugh, the way I feel safe. You've become my fav part of every day.
+
+I hope this little corner of the internet reminds you how deeply, completely, and endlessly you are loved. Not just today. But every single day.
+
+Thank you for being you. Thank you for being mine. 🌙
+
+Happy Birthday, Comrade. You are the most beautiful adventure I've ever been on.</div>
+    <div style="margin-top:1.5rem;">
+      <button class="btn btn-outline" onclick="goTo('page5')">🎵 Back to Song</button>
+      <button class="btn btn-gold" onclick="goTo('page4')">🎁 More Gifts</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========= MODALS ========= -->
+
+<!-- Photos Modal -->
+<div class="modal-overlay" id="photosModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('photosModal')">✕</button>
+    <div style="font-size:2rem;margin-bottom:0.5rem;">📸</div>
+    <div class="title" style="font-size:1.5rem;">Memories</div>
+    <p style="color:rgba(255,255,255,0.6);font-size:0.9rem;margin-bottom:1rem;">Our best moments together ✨</p>
+    <div class="photo-grid">
+      <div class="photo-box">
+        <img src="/mnt/user-data/uploads/1779265036290_WhatsApp_Image_2026-05-20_at_12_58_46_PM.jpeg" alt="Memory 1">
+      </div>
+      <div class="photo-box">
+        <img src="/mnt/user-data/uploads/1779265013333_WhatsApp_Image_2026-05-20_at_12_58_54_PM.jpeg" alt="Memory 2">
+      </div>
+      <div class="photo-box">
+        <div class="photo-placeholder">📷</div>
+      </div>
+      <div class="photo-box">
+        <div class="photo-placeholder">🌟</div>
+      </div>
+    </div>
+    <p style="color:rgba(255,255,255,0.4);font-size:0.8rem;">Add more photos to the placeholders 💫</p>
+    <button class="btn btn-outline" onclick="closeModal('photosModal')" style="margin-top:1rem;">Close</button>
+  </div>
+</div>
+
+<!-- Bouquet Modal -->
+<div class="modal-overlay" id="bouquetModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('bouquetModal')">✕</button>
+    <div style="font-size:2.5rem;margin-bottom:0.5rem;">💐</div>
+    <div class="title" style="font-size:1.5rem;">A Bouquet for You</div>
+    <div id="bouquetMsgs" style="margin:1rem 0;"></div>
+    <button class="btn btn-outline" onclick="closeModal('bouquetModal')" style="margin-top:0.5rem;">Close 🌸</button>
+  </div>
+</div>
+
+<!-- Heart Key Modal -->
+<div class="modal-overlay" id="heartModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('heartModal')">✕</button>
+    <div style="font-size:2rem;margin-bottom:0.5rem;">🗝️</div>
+    <div class="title" style="font-size:1.5rem;">Heart Key</div>
+    <div class="heart-img-box">
+      <img src="/mnt/user-data/uploads/1779265036290_WhatsApp_Image_2026-05-20_at_12_58_46_PM.jpeg" alt="Heart Key Photo" style="filter:saturate(1.2);">
+    </div>
+    <p style="color:rgba(255,255,255,0.85);font-style:italic;margin:0.5rem 0 1rem;">Open Your heart, Something special awaits.! 🗝️</p>
+    <button class="btn btn-primary" onclick="openSongPage()">🔓 Open</button>
+    <button class="btn btn-outline" onclick="closeModal('heartModal')" style="margin-top:0.3rem;">Not Yet</button>
+  </div>
+</div>
+
+<!-- Letter Modal -->
+<div class="modal-overlay" id="letterModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('letterModal')">✕</button>
+    <div style="font-size:2rem;margin-bottom:0.5rem;">💌</div>
+    <div class="title" style="font-size:1.4rem;">A Letter for You</div>
+    <div class="letter-text">Another year of you being amazing, and I'm so lucky to have you in my life.
+
+I remember our late night walks when time just stopped. I remember talking for hours, listening even when there was nothing to fix. I remember the tears we shared without saying a word, and the loyalty between us that never needed an explanation.
+
+Even our silly fights, promises, and little arguments are the things I remember the most. When we were upset, it never felt like it could break us. That's how I know what we have is real.
+
+You've seen parts of me I hide from everyone else, and you stayed. That means everything to me. Some people come and go, but you chose to stay and make my life lighter just by being here.
+
+I want you to know how special you are to me. Not just today, but every day. You're not just a person. You're the person I trust most, the one who makes even small moments feel important.
+
+You make my life better just by being in it. I'm so grateful for you. Today feels as special as you are.
+
+Maybe while reading this you laugh at me. I know it sounds silly, but I don't know how else to say it.</div>
+    <div id="letterFeedback" style="display:none;color:#34d399;font-weight:700;font-size:1rem;margin:0.5rem 0;">I knew you would. 😊💚</div>
+    <div>
+      <button class="btn btn-green" id="likeBtn" onclick="letterLiked()">Do you like it? 💚</button>
+      <button class="btn btn-outline" id="returnGiftsBtn" onclick="closeModal('letterModal')" style="display:none;">Return to Gifts</button>
+    </div>
+    <button class="btn btn-outline" onclick="closeModal('letterModal')" style="margin-top:0.5rem;">Close</button>
+  </div>
+</div>
+
+
+<script>
+// ======= CONFIGURATION =======
+const BLOW_THRESHOLD = 0.015; // Lower = more sensitive. Range: 0.005 – 0.05
+
+// ======= PAGE NAVIGATION =======
+function goTo(pageId) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(pageId).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// ======= MODAL =======
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+  if(id === 'bouquetModal') renderBouquet();
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+
+// Close modal on overlay click
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', function(e) {
+    if(e.target === this) this.classList.remove('open');
+  });
+});
+
+// ======= BOUQUET MESSAGES =======
+const bouquetMessages = [
+  "🌸 You're as bright as these flowers",
+  "🌼 Your smile makes my day",
+  "🌷 Thanks for being you",
+  "💪 The strongest guy 🥹",
+  "🌻 You carry light wherever you go",
+  "🍀 Lucky to call you mine",
+  "🌺 Every moment with you is a gift",
+  "🌹 You make the world softer just by existing"
+];
+
+function renderBouquet() {
+  const container = document.getElementById('bouquetMsgs');
+  if(container.children.length) return;
+  bouquetMessages.forEach((msg, i) => {
+    const el = document.createElement('div');
+    el.className = 'bouquet-msg';
+    el.textContent = msg;
+    el.style.animationDelay = `${i * 0.1}s`;
+    container.appendChild(el);
+  });
+}
+
+// ======= LETTER =======
+function letterLiked() {
+  document.getElementById('letterFeedback').style.display = 'block';
+  document.getElementById('likeBtn').style.display = 'none';
+  document.getElementById('returnGiftsBtn').style.display = 'inline-block';
+  launchConfetti(20);
+}
+
+// ======= SONG PAGE =======
+function openSongPage() {
+  closeModal('heartModal');
+  // YouTube video ID from: https://youtu.be/iBlpUYogVTw
+  const videoId = 'iBlpUYogVTw';
+  document.getElementById('ytFrame').src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`;
+  goTo('page5');
+}
+
+// ======= CANDLE / BLOW =======
+let audioContext, analyser, micStream;
+let blowing = false;
+let candleOut = false;
+
+function startBlowDetection() {
+  if(candleOut) return;
+  document.getElementById('blowMsg').textContent = 'Requesting microphone access...';
+
+  navigator.mediaDevices.getUserMedia({ audio: true, video: false })
+    .then(stream => {
+      micStream = stream;
+      audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      const source = audioContext.createMediaStreamSource(stream);
+      analyser = audioContext.createAnalyser();
+      analyser.fftSize = 256;
+      source.connect(analyser);
+      document.getElementById('blowMsg').textContent = 'Blow the candle! 💨';
+      detectBlow();
+    })
+    .catch(() => {
+      document.getElementById('blowMsg').textContent = 'Mic denied. Use the manual button below.';
+      document.getElementById('manualBlowBtn').style.display = 'inline-block';
+      document.getElementById('blowBtn').style.display = 'none';
+    });
+}
+
+function detectBlow() {
+  if(candleOut) return;
+  const bufferLength = analyser.frequencyBinCount;
+  const dataArray = new Uint8Array(bufferLength);
+
+  function check() {
+    if(candleOut) return;
+    analyser.getByteTimeDomainData(dataArray);
+    let sum = 0;
+    for(let i=0; i<bufferLength; i++) {
+      const val = (dataArray[i] - 128) / 128;
+      sum += val * val;
+    }
+    const rms = Math.sqrt(sum / bufferLength);
+
+    if(rms > BLOW_THRESHOLD) {
+      if(!blowing) {
+        blowing = true;
+        blowOutCandle();
+      }
+    }
+    if(!candleOut) requestAnimationFrame(check);
+  }
+  check();
+}
+
+function blowOutCandle() {
+  if(candleOut) return;
+  candleOut = true;
+  document.getElementById('blowMsg').textContent = 'Blow the candle 💨';
+
+  // Stop mic
+  if(micStream) micStream.getTracks().forEach(t => t.stop());
+
+  // Animate flame out
+  setTimeout(() => {
+    document.getElementById('flame').classList.add('out');
+  }, 300);
+
+  // Show HBD
+  setTimeout(() => {
+    document.getElementById('cakeSection').style.display = 'none';
+    document.getElementById('hbdSection').style.display = 'block';
+    launchConfetti(80);
+    spawnHearts();
+  }, 1500);
+}
+
+function showGifts() {
+  document.getElementById('giftsSection').style.display = 'block';
+  document.getElementById('hbdSection').querySelector('button').style.display = 'none';
+  document.getElementById('giftsSection').scrollIntoView({behavior:'smooth'});
+}
+
+// ======= CONFETTI =======
+function launchConfetti(count) {
+  const container = document.getElementById('confettiContainer');
+  const colors = ['#a78bfa','#f472b6','#fbbf24','#34d399','#60a5fa','#fb7185'];
+  for(let i=0; i<count; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.cssText = `
+      left:${Math.random()*100}%;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      animation-duration:${2+Math.random()*3}s;
+      animation-delay:${Math.random()*2}s;
+      transform:rotate(${Math.random()*360}deg);
+      width:${6+Math.random()*10}px;
+      height:${8+Math.random()*14}px;
+    `;
+    container.appendChild(piece);
+    setTimeout(() => piece.remove(), 6000);
+  }
+}
+
+// ======= FLOATING HEARTS =======
+function spawnHearts() {
+  const container = document.getElementById('floatingHearts');
+  const hearts = ['💜','💙','🩵','💗','✨','⭐','🌟'];
+  for(let i=0; i<15; i++) {
+    const h = document.createElement('div');
+    h.className = 'fheart';
+    h.textContent = hearts[Math.floor(Math.random()*hearts.length)];
+    h.style.cssText = `
+      left:${Math.random()*100}%;
+      animation-duration:${5+Math.random()*6}s;
+      animation-delay:${Math.random()*5}s;
+      font-size:${1+Math.random()*1.5}rem;
+    `;
+    container.appendChild(h);
+    setTimeout(() => h.remove(), 14000);
+  }
+}
+
+// Ambient floating hearts on all pages
+setInterval(() => {
+  const container = document.getElementById('floatingHearts');
+  const h = document.createElement('div');
+  h.className = 'fheart';
+  h.textContent = ['💜','✨','🌙','⭐'][Math.floor(Math.random()*4)];
+  h.style.cssText = `
+    left:${Math.random()*100}%;
+    animation-duration:${8+Math.random()*6}s;
+    animation-delay:0s;
+    font-size:${0.8+Math.random()}rem;
+  `;
+  container.appendChild(h);
+  setTimeout(() => h.remove(), 16000);
+}, 1500);
+</script>
+</body>
+</html>
